@@ -1,0 +1,27 @@
+{
+  "dataset_id": "rcaeval",
+  "canonical_source": "https://huggingface.co/datasets/phamquiluan/RCAEval",
+  "publication_record": "https://zenodo.org/records/14590730",
+  "case_index_source": "https://huggingface.co/datasets/phamquiluan/RCAEval",
+  "paper": "https://arxiv.org/abs/2412.17015",
+  "version": "Hugging Face revision afeacb11bcc94dadfd1c8f483ee4377b2b8b614e; Zenodo record version v2",
+  "license": "MIT",
+  "artifact_kind": "Compact case index JSON export; full telemetry is not required",
+  "upstream_artifact_filename": "cases.parquet",
+  "upstream_artifact_sha256": "c49a288920dbba2e8e724679a14636d5c7eb2b45426bba14007ef79a6c0ab1bb",
+  "canonical_rows_sha256": "58515ef27cdab75ed996bb7327311d7b093ce5180c42d2eff5dbd0d9c0afd2db",
+  "expected_cases": 735,
+  "systems": ["Online Boutique", "Sock Shop", "Train Ticket"],
+  "fault_types": 11,
+  "observed": {
+    "paired_cases": 733,
+    "baseline_only_cases": 1,
+    "fault_only_cases": 1,
+    "normal_timesteps": 496203,
+    "faulty_timesteps": 494823,
+    "independent_fault_free_cases": 0
+  },
+  "evidence_class": "fault-injection telemetry index",
+  "label_procedure": "Pre-injection and at/after-injection timestep slices within each injected-fault case; no independent fault-free runs in the case index.",
+  "claim_boundary": "The index exposes fault type and root-cause service; root-cause indicator telemetry files are not inspected. Injected faults are not natural change-induced failures. No commit-to-deployment-to-operational lineage; not pooled with CI outcomes or admitted to replay evaluation."
+}

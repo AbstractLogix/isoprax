@@ -9,8 +9,10 @@ from pathlib import Path
 from typing import Any
 
 from isoprax.apachejit import verify_apachejit_csv
+from isoprax.gadfpd import verify_gadfpd_csv
 from isoprax.metropt3 import read_metropt3_intervals, verify_metropt3_csv
 from isoprax.nasa_cmaps import verify_cmapss
+from isoprax.rcaeval import verify_rcaeval_index
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -35,12 +37,22 @@ def main(argv: list[str] | None = None) -> int:
     metro.add_argument("--intervals", required=True, type=Path)
     metro.add_argument("--json", action="store_true", dest="as_json")
 
+    gadfpd = subparsers.add_parser("gadfpd", help="verify the pinned GADFPD CI CSV")
+    gadfpd.add_argument("path", type=Path)
+    gadfpd.add_argument("--json", action="store_true", dest="as_json")
+
+    rcaeval = subparsers.add_parser(
+        "rcaeval-index", help="verify a local RCAEval case-index JSON export"
+    )
+    rcaeval.add_argument("path", type=Path)
+    rcaeval.add_argument("--json", action="store_true", dest="as_json")
+
     args = parser.parse_args(argv)
     if args.command == "apachejit":
         report = verify_apachejit_csv(args.path)
     elif args.command == "cmapss":
         report = verify_cmapss(args.dataset, args.train, args.test, args.rul)
-    else:
+    elif args.command == "metropt3":
         try:
             intervals = read_metropt3_intervals(args.intervals)
             report = verify_metropt3_csv(args.path, intervals)
@@ -55,7 +67,11 @@ def main(argv: list[str] | None = None) -> int:
                 "warnings": [],
             }
             return _emit(payload, args.as_json)
-    return _emit(report.to_dict(), args.as_json)
+    elif args.command == "gadfpd":
+        report = verify_gadfpd_csv(args.path)
+    else:
+        report = verify_rcaeval_index(args.path)
+    return _emit(report if isinstance(report, dict) else report.to_dict(), args.as_json)
 
 
 def _emit(payload: dict[str, Any], as_json: bool) -> int:

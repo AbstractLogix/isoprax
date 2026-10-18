@@ -90,6 +90,24 @@
       "artifact_identity": {"status": "unavailable", "reason": "Kaggle returned 403 during screening"},
       "outcome_definition": "Unknown; artifact and label linkage were not inspected",
       "limitation": "Kaggle access returned 403 during screening"
+    },
+    {
+      "dataset_id": "gadfpd",
+      "status": "not-admitted",
+      "evidence_class": "public-ci-history",
+      "canonical_source": "https://data.mendeley.com/datasets/mggwn7rj9f/1",
+      "artifact_identity": {"manifest": "examples/gadfpd/manifest.json", "sha256": "b6a89418e39e6144f4ac71496256474c7bc27651e099557fe074d7798da1e73e"},
+      "outcome_definition": "Source-specific GitHub Actions and TravisTorrent run conclusions; no commit-level collapse",
+      "limitation": "No commit-to-deployment-to-operational link; CI outcomes cannot be pooled with RCAEval operational telemetry; not admitted to replay evaluation"
+    },
+    {
+      "dataset_id": "rcaeval",
+      "status": "not-admitted",
+      "evidence_class": "fault-injection-telemetry-index",
+      "canonical_source": "https://huggingface.co/datasets/phamquiluan/RCAEval",
+      "artifact_identity": {"manifest": "examples/rcaeval/manifest.json", "source_revision": "afeacb11bcc94dadfd1c8f483ee4377b2b8b614e", "upstream_sha256": "c49a288920dbba2e8e724679a14636d5c7eb2b45426bba14007ef79a6c0ab1bb", "expected_cases": 735},
+      "outcome_definition": "Within-case pre-injection baseline versus at/after-injection faulty timesteps",
+      "limitation": "No independent fault-free cases or commit-to-deployment-to-operational link; injected faults are not natural change-induced failures; cannot pool with CI outcomes"
     }
   ]
 }

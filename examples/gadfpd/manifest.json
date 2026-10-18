@@ -1,0 +1,25 @@
+{
+  "dataset_id": "gadfpd",
+  "canonical_source": "https://data.mendeley.com/datasets/mggwn7rj9f/1",
+  "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13503099/",
+  "version": "Mendeley Data version 1; DOI 10.17632/mggwn7rj9f.1",
+  "license": "CC BY 4.0",
+  "artifact_filename": "final_research_dataset_MASTER.csv",
+  "artifact_size_bytes": 194638363,
+  "artifact_sha256": "b6a89418e39e6144f4ac71496256474c7bc27651e099557fe074d7798da1e73e",
+  "observed": {
+    "rows": 303079,
+    "columns": 38,
+    "github_actions_workflow_rows": 189463,
+    "travistorrent_archive_rows": 22586,
+    "unclassified_rows": 91030,
+    "github_actions_binary_candidate_rows": 145839,
+    "travistorrent_binary_candidate_rows": 21224,
+    "github_actions_distinct_run_ids": 189463,
+    "github_actions_commits_with_multiple_runs": 18888,
+    "github_actions_commits_with_multiple_conclusions": 10614
+  },
+  "evidence_class": "public CI run history",
+  "label_procedure": "Native GitHub Actions and TravisTorrent build conclusions, retained per run; success/failure or passed/failed are the only binary candidates.",
+  "claim_boundary": "CI execution outcome only; not deployment or service outcome. The sampled TravisTorrent rows are not the full 2.6-million-build corpus. Unattributed rows are not assigned a platform from status-like fields. No shared commit-to-deployment-to-operational lineage; not pooled with RCAEval or admitted to replay evaluation."
+}
