@@ -107,11 +107,22 @@ environment reproduction or independent scientific replication. See
 [Feature 048](specs/048-operational-security-archive/spec.md) and
 [archive record](docs/research/archives/flagship-2026-12-21.json).
 
-For a focused archive check (requires full Git history):
+For a focused live evidence drift guard and archive check (requires full Git
+history and byte-exact LF checkout for frozen files):
 
 ```sh
 uv run --locked python -m scripts.replay_flagship_archive
 ```
+
+The old flagship replication commands in the unchanged
+[historical replication notes](docs/research/flagship-replication-2026-10-10.md)
+refer to the immutable PR #56 snapshot, not the current root checkout. Use the
+wrapper above for patched-environment replay; if an exact historical replay
+is needed, use a separate pinned checkout and reviewed isolated environment.
+Do not run the historical integrity command directly against the operational
+lock or install the known-vulnerable archived dependencies as your live
+environment. The wrapper also checks all live frozen source/result hashes,
+allowing only the operational dependency files to change.
 
 ```sh
 make sync

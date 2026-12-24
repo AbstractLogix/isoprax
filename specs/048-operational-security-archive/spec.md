@@ -12,6 +12,9 @@
 - **FR-004**: Drop EOL Python 3.10 and the older 3.11 scientific dependency resolution branch. Support Python 3.12 through 3.15, subject to a successful stable wheel resolution and CI verification, with 3.15 the preferred current interpreter. Retain ordinary base/GPU/notebook/workbench extras; do not suppress security audits.
 - **FR-005**: Document all-extras residual vulnerabilities and distinguish deterministic replay under patched dependencies from exact historical environment replay. No new claims of independent replication, GPU efficacy, or security-complete status.
 
+- **FR-006**: In addition to the immutable replay, separately check the current checkout's original manifest, claim registry, all 18 non-environment pinned files, all three selected result sections and both previously check-compared generated outputs against original identities. Only the reviewed operational `pyproject.toml` and `uv.lock` may diverge among the manifest's file pins. Retain selected-section scope rather than treating unrelated source JSON fields as evidence. Ensure byte-exact checkout line endings for frozen paths.
+- **FR-007**: Preserve nonzero dependency-audit gates without suppressions. The full-extras exported-lock audit runs independently; the matrix environment audit follows structural/lint/test/coverage checks rather than preventing them from running. Resolve patched advisories before publication and separately document the unavoidable residual risk.
+
 ## Acceptance
 
 1. Current lock differs, historic lock hashes match; the archive verifier fails for tampered or missing metadata or source bytes.
@@ -19,3 +22,5 @@
 3. Test and notebook CI cover maintained Python versions, strict typing remains enabled at minimum version, and current dependency audit runs without suppression.
 4. Original scientific records and all previously hashed non-environment files remain untouched.
 5. Runtime/typing/notebook support amendments supersede Feature 041 SC-005 and Feature 043's historical Python 3.10 target for the operational environment only.
+6. Independent live drift tests reject changed manifest/registry, manuscript, scientific source, verifier, test, generated outputs, each used result section and missing files, while allowing separate operational dependency bytes and unrelated result fields.
+7. Full-extras exported-lock audit and universal package/version evidence are disclosed individually; neither a passing narrower audit nor a failed all-extras audit is concealed by matrix test results.

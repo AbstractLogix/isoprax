@@ -1,0 +1,23 @@
+# Preserve exact historical evidence bytes in Windows and LF checkouts.
+"docs/research/Calibration Is Not Enough_ Outcome Commensurability as a Precondition for Cross-Family Failure Prediction.md" text eol=lf
+docs/research/README.md text eol=lf
+docs/research/coverage-reconciliation-2026-10-10.md text eol=lf
+docs/research/experimental-results.json text eol=lf
+docs/research/flagship-adversarial-review-2026-10-10.md text eol=lf
+docs/research/flagship-dependency-separation-2026-10-10.md text eol=lf
+docs/research/flagship-replication-2026-10-10.md text eol=lf
+docs/research/flagship-scope-decision-2026-10-10.md text eol=lf
+docs/research/literature-citation-audit-2026-10-10.md text eol=lf
+docs/research/paper-claims-evidence.json text eol=lf
+docs/research/paper-flagship-integrity-lock.json text eol=lf
+docs/research/paper-review-packet-2026-10-10.md text eol=lf
+docs/research/tev1-output-rights-2026-10-10.md text eol=lf
+isoprax/commensurability.py text eol=lf
+isoprax/operation_gate_experiment.py text eol=lf
+isoprax/research_experiments.py text eol=lf
+scripts/flagship_paper_integrity.py text eol=lf
+specs/014-normative-commensurability-evidence/spec.md text eol=lf
+tests/test_flagship_paper_integrity.py text eol=lf
+tests/test_research_experiments.py text eol=lf
+docs/research/paper-recomputed-results.json text eol=lf
+docs/research/paper-recomputed-tables.md text eol=lf

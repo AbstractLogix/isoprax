@@ -33,6 +33,12 @@ HISTORICAL_REGISTRY = {
     "path": "docs/research/paper-claims-evidence.json",
     "sha256": "3fcc344f0dfe4e16a06adf3e86097086b33e4e28d288553cbc6dcd1e3f9334c1",
 }
+# The unchanged historical verifier also check-compares these generated outputs,
+# although they are not entries of its input manifest.
+HISTORICAL_OUTPUTS = {
+    "docs/research/paper-recomputed-results.json": "7a5166e6dac1493b3c27cdeb831afe35f260da784e3b70c195c6dfe165e8ed6d",
+    "docs/research/paper-recomputed-tables.md": "f4ba7cf8974183dd3743baa839a1b6de6dbdbb50a1a2f1b20b7010a4fe75bad1",
+}
 HISTORICAL_RESULTS_COMMIT = "79df12d14a1b931863ea263cf6c827bd7cb9fd71"
 HISTORICAL_RUNNER_COMMIT = "780edda34a0b0f396001ea43bd4085502a88c892"
 REPLAY_SCOPE = (
@@ -67,6 +73,58 @@ def _validated_metadata(root: Path) -> dict[str, Any]:
     if any(manifest.get(key) != value for key, value in locked.items()):
         raise ValueError("archive metadata differs from the reviewed flagship snapshot")
     return manifest
+
+
+# Only the developer dependency environment is allowed to move independently
+# of the pinned historical scientific evidence.
+OPERATIONAL_ENVIRONMENT_PATHS = frozenset({"pyproject.toml", "uv.lock"})
+
+
+def _canonical(value: Any) -> bytes:
+    # Match the original immutable verifier's result-section encoding.
+    return json.dumps(
+        value,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+        allow_nan=False,
+    ).encode("utf-8")
+
+
+def _pointer(value: Any, pointer: str) -> Any:
+    if not pointer.startswith("/"):
+        raise ValueError(f"invalid historical JSON pointer: {pointer}")
+    for part in pointer[1:].split("/"):
+        key = part.replace("~1", "/").replace("~0", "~")
+        value = value[int(key)] if isinstance(value, list) else value[key]
+    return value
+
+
+def _verify_live_evidence(root: Path) -> None:
+    """Reject current-tree evidence drift even when archived replay succeeds."""
+    for entry in (HISTORICAL_MANIFEST, HISTORICAL_REGISTRY):
+        if _sha((root / entry["path"]).read_bytes()) != entry["sha256"]:
+            raise ValueError(f"live flagship source hash mismatch: {entry['path']}")
+
+    # The manifest's own digest was validated first, so its paths, original
+    # hashes and selected result pointers are the pinned historical contract.
+    original = json.loads((root / HISTORICAL_MANIFEST["path"]).read_bytes())
+    for entry in original["files"]:
+        if entry["path"] in OPERATIONAL_ENVIRONMENT_PATHS:
+            continue
+        if _sha((root / entry["path"]).read_bytes()) != entry["sha256"]:
+            raise ValueError(f"live flagship source hash mismatch: {entry['path']}")
+
+    for path, expected_sha in HISTORICAL_OUTPUTS.items():
+        if _sha((root / path).read_bytes()) != expected_sha:
+            raise ValueError(f"live flagship source hash mismatch: {path}")
+
+    for entry in original["result_sections"]:
+        result = json.loads((root / entry["path"]).read_bytes())
+        if _sha(_canonical(_pointer(result, entry["pointer"]))) != entry["sha256"]:
+            raise ValueError(
+                f"live flagship result section changed: {entry['pointer']}"
+            )
 
 
 def _verify_archive_bytes(root: Path) -> None:
@@ -115,6 +173,7 @@ def replay(root: Path = ROOT) -> None:
     """Execute the original verifier and all original tests at the pinned ref."""
     root = root.resolve()
     metadata = _validated_metadata(root)
+    _verify_live_evidence(root)
     if _git(root, "rev-parse", "--is-shallow-repository").strip() != b"false":
         raise ValueError("flagship replay requires full Git history")
     if (
@@ -180,7 +239,9 @@ def replay(root: Path = ROOT) -> None:
             # The path was created specifically for this replay in our owned
             # temporary directory. Never clean the user's operational checkout.
             _git(root, "worktree", "remove", "--force", str(archive))
-    print("PASS: pinned flagship archive replay under patched operational dependencies")
+    print(
+        "PASS: live flagship evidence unchanged; pinned archive replay under patched dependencies"
+    )
 
 
 if __name__ == "__main__":
