@@ -90,7 +90,7 @@ jobs:
 
       - name: Install Python dependencies
         if: steps.semantic-paths.outputs.semantic == 'true'
-        run: uv sync --group dev
+        run: uv sync --locked --group dev --python 3.12
 
       - name: Locate Haskell oracle executable
         if: steps.semantic-paths.outputs.semantic == 'true'
@@ -99,4 +99,4 @@ jobs:
 
       - name: Compare Python and Haskell semantic fixtures
         if: steps.semantic-paths.outputs.semantic == 'true'
-        run: uv run pytest -q --no-cov tests/test_haskell_semantic_oracle.py
+        run: uv run --locked --python 3.12 pytest -q --no-cov tests/test_haskell_semantic_oracle.py

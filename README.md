@@ -98,6 +98,21 @@ that rejects overclaiming.
 
 ## Run
 
+The operational development environment targets maintained Python 3.12–3.15
+(default pin: CPython 3.15.3; hosted platform gates remain required). This does not
+change the original flagship research environment or results. The immutable
+flagship archive and its original test suite are verified separately under
+the patched operational interpreter; this is a replay, not exact historical
+environment reproduction or independent scientific replication. See
+[Feature 048](specs/048-operational-security-archive/spec.md) and
+[archive record](docs/research/archives/flagship-2026-12-21.json).
+
+For a focused archive check (requires full Git history):
+
+```sh
+uv run --locked python -m scripts.replay_flagship_archive
+```
+
 ```sh
 make sync
 make test

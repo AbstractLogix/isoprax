@@ -4,9 +4,8 @@ from __future__ import annotations
 
 import argparse
 import re
-from pathlib import Path
-
 import tomllib
+from pathlib import Path
 
 _VERSION = re.compile(r"^\d+\.\d+\.\d+$")
 

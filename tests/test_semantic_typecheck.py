@@ -16,7 +16,7 @@ def _check(*paths: Path) -> tuple[str, str, int]:
             "--config-file",
             str(CONFIG),
             # Runtime-matrix fixtures follow that interpreter's typing target;
-            # the configured Python 3.10 project check runs separately in CI.
+            # the configured Python 3.12 project check runs separately in CI.
             "--python-version",
             f"{sys.version_info.major}.{sys.version_info.minor}",
             *(str(path) for path in paths),

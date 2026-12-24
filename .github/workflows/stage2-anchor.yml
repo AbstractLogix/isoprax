@@ -28,11 +28,11 @@ jobs:
         uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3.2.4
 
       - name: Sync dependencies
-        run: uv sync --group dev
+        run: uv sync --locked --group dev --python 3.12
 
       - name: Create Stage 2 bundle
         run: >-
-          uv run python scripts/create_stage2_anchor_attestation.py
+          uv run --locked --python 3.12 python scripts/create_stage2_anchor_attestation.py
           docs/stage2/whoami-pilot-predeclaration-v3.json
           --bundle dist/whoami-pilot-predeclaration-v3.sigstore.json
           --oidc-client-id sigstore

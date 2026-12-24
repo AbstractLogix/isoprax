@@ -8,7 +8,7 @@ version = "0.2.0"
 description = "Isoprax v0.3 cross-family conformance reference implementation"
 readme = "README.md"
 license = { file = "LICENSE" }
-requires-python = ">=3.10,<3.15"
+requires-python = ">=3.12,<3.16"
 dependencies = [
   "numpy>=1.26,<3",
   "rfc8785>=0.1,<1",
@@ -62,10 +62,10 @@ pytest_add_cli_args = ["-o", "addopts=", "tests", "-q"]
 mutate_only_covered_lines = true
 
 [tool.ruff]
-target-version = "py310"
+target-version = "py312"
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.12"
 strict = true
 files = [
   "isoprax/commensurability.py",
