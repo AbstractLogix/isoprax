@@ -1,6 +1,7 @@
 """Contract tests for the separate operational and historical evidence lanes."""
 
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -9,8 +10,31 @@ import pytest
 from scripts import replay_flagship_archive as archive
 
 
+@pytest.mark.skipif(
+    os.name != "posix",
+    reason="unchanged historical verifier requires POSIX; required Ubuntu CI replay",
+)
 def test_historical_archive_replays_with_unchanged_original_tests() -> None:
     archive.replay()
+
+
+def test_native_live_guard_checks_actual_checkout(
+    capsys: pytest.CaptureFixture,
+) -> None:
+    archive.main(["--live-only"])
+    assert "historical replay NOT RUN" in capsys.readouterr().out
+
+
+def test_historical_replay_requires_posix() -> None:
+    archive._require_posix_replay("posix")
+    with pytest.raises(RuntimeError, match="requires POSIX"):
+        archive._require_posix_replay("nt")
+
+
+@pytest.mark.skipif(os.name == "posix", reason="native non-POSIX fail-closed contract")
+def test_native_non_posix_default_replay_fails_closed() -> None:
+    with pytest.raises(RuntimeError, match="requires POSIX"):
+        archive.main([])
 
 
 def test_archive_metadata_rejects_changed_historical_identity(tmp_path: Path) -> None:

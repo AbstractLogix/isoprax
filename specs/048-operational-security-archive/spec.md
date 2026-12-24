@@ -15,6 +15,8 @@
 - **FR-006**: In addition to the immutable replay, separately check the current checkout's original manifest, claim registry, all 18 non-environment pinned files, all three selected result sections and both previously check-compared generated outputs against original identities. Only the reviewed operational `pyproject.toml` and `uv.lock` may diverge among the manifest's file pins. Retain selected-section scope rather than treating unrelated source JSON fields as evidence. Ensure byte-exact checkout line endings for frozen paths.
 - **FR-007**: Preserve nonzero dependency-audit gates without suppressions. The full-extras exported-lock audit runs independently; the matrix environment audit follows structural/lint/test/coverage checks rather than preventing them from running. Resolve patched advisories before publication and separately document the unavoidable residual risk.
 
+- **FR-008**: Native Windows runs the live evidence guard and explicit fail-closed replay boundary. The unchanged historical runner requires POSIX path semantics. Execute its complete required verifier and eight original tests in a separate POSIX environment (Linux/WSL or Ubuntu CI), never normalize or monkeypatch frozen code or imply that native live guard success constitutes archive replay.
+
 ## Acceptance
 
 1. Current lock differs, historic lock hashes match; the archive verifier fails for tampered or missing metadata or source bytes.
@@ -24,3 +26,5 @@
 5. Runtime/typing/notebook support amendments supersede Feature 041 SC-005 and Feature 043's historical Python 3.10 target for the operational environment only.
 6. Independent live drift tests reject changed manifest/registry, manuscript, scientific source, verifier, test, generated outputs, each used result section and missing files, while allowing separate operational dependency bytes and unrelated result fields.
 7. Full-extras exported-lock audit and universal package/version evidence are disclosed individually; neither a passing narrower audit nor a failed all-extras audit is concealed by matrix test results.
+
+8. Native Windows live guard and tamper tests pass; native default archive replay rejects with a clear POSIX requirement. The unchanged historical suite passes on required Ubuntu CI.

@@ -107,12 +107,28 @@ environment reproduction or independent scientific replication. See
 [Feature 048](specs/048-operational-security-archive/spec.md) and
 [archive record](docs/research/archives/flagship-2026-12-21.json).
 
-For a focused live evidence drift guard and archive check (requires full Git
-history and byte-exact LF checkout for frozen files):
+For the native live evidence drift guard (including Windows):
+
+```sh
+uv run --locked python -m scripts.replay_flagship_archive --live-only
+```
+
+For the combined live guard and required historical replay, use a POSIX
+checkout and interpreter (Linux, including WSL; full Git history and
+byte-exact LF checkout for frozen files):
 
 ```sh
 uv run --locked python -m scripts.replay_flagship_archive
 ```
+
+The unchanged historical verifier uses POSIX path strings in its pinned
+manifest; native Windows replay fails closed rather than rewriting that
+contract. A successful native Windows live guard or operational test run
+does **not** establish historical replay. Run the combined command separately
+from a full-history Linux/WSL checkout with the current operational dependencies
+(`uv sync --locked --group dev`). Required Ubuntu CI executes the original
+historical verifier and all eight historical tests; Windows CI checks the
+native live guard, mutation tests, and explicit rejection of native replay.
 
 The old flagship replication commands in the unchanged
 [historical replication notes](docs/research/flagship-replication-2026-10-10.md)

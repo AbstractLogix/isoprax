@@ -11,3 +11,6 @@
 - [x] T009 Confirm frozen raw bytes survive simulated autocrlf=true checkout, with explicit path attributes.
 - [x] T010 Keep full-extras audit independent and move installed-matrix audit after test/coverage checks. Apply targeted nbconvert security patch and rescan universal lock.
 - [ ] T011 Review updated head's hosted matrix, audit, provenance controls and documented residual advisory before considering readiness.
+
+- [x] T012 Implement portable live-only verification and explicit POSIX historical replay contract without editing frozen code.
+- [ ] T013 Confirm exact-head Windows native live guards and Ubuntu historical replay in hosted CI and device validation.

@@ -7,3 +7,5 @@
 5. Run lock validation, fresh audits, lint/format, strict typing, focused archive tests, operational coverage, demo and notebook checks as available. State exact GPU/platform/runtime conditions not tested before review.
 
 6. Independent review amendment: enforce the live evidence hash guard before archive replay, preserve original derivative output checks, pin LF conversion for those tracked evidence paths, and add a separate full-extras exported-lock audit plus a non-suppressing post-test matrix audit. Compare universal OSV package/version pairs as additional security evidence.
+
+7. Separate native-platform live verification from the POSIX historical replay boundary. Keep Ubuntu mandatory replay; add native Windows 3.12/3.15 drift and fail-closed tests, and document the separate WSL/Linux checkout requirement.

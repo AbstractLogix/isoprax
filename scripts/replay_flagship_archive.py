@@ -6,6 +6,7 @@ historical Python environment. Do not install the archive's vulnerable lock.
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
@@ -169,11 +170,31 @@ def _replay_environment() -> dict[str, str]:
     }
 
 
+def verify_live(root: Path = ROOT) -> None:
+    """Validate live evidence on the native platform without claiming replay."""
+    metadata = _validated_metadata(root)
+    _verify_live_evidence(root)
+    # The current lock is deliberately not used as proof of the old result.
+    if _sha((root / "uv.lock").read_bytes()) == metadata["archived_lock"]["sha256"]:
+        raise ValueError("operational lock unexpectedly equals the historical lock")
+
+
+def _require_posix_replay(platform: str) -> None:
+    # The unchanged historical runner uses str(Path) for two manifest keys.
+    # Windows therefore cannot reproduce its original POSIX path contract.
+    if platform != "posix":
+        raise RuntimeError(
+            "historical flagship replay requires POSIX (Linux/WSL); "
+            "use --live-only for the native live evidence guard, "
+            "then run the full replay separately in a POSIX checkout"
+        )
+
+
 def replay(root: Path = ROOT) -> None:
     """Execute the original verifier and all original tests at the pinned ref."""
     root = root.resolve()
-    metadata = _validated_metadata(root)
-    _verify_live_evidence(root)
+    _require_posix_replay(os.name)
+    verify_live(root)
     if _git(root, "rev-parse", "--is-shallow-repository").strip() != b"false":
         raise ValueError("flagship replay requires full Git history")
     if (
@@ -181,9 +202,6 @@ def replay(root: Path = ROOT) -> None:
         != HISTORICAL_TREE
     ):
         raise ValueError("reviewed flagship commit is missing or altered")
-    # The current lock is deliberately not used as proof of the old result.
-    if _sha((root / "uv.lock").read_bytes()) == metadata["archived_lock"]["sha256"]:
-        raise ValueError("operational lock unexpectedly equals the historical lock")
     env = _replay_environment()
     with tempfile.TemporaryDirectory(prefix="isoprax-flagship-") as directory:
         archive = Path(directory) / "snapshot"
@@ -244,5 +262,20 @@ def replay(root: Path = ROOT) -> None:
     )
 
 
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--live-only",
+        action="store_true",
+        help="verify current evidence hashes only (does not execute historical replay)",
+    )
+    args = parser.parse_args(argv)
+    if args.live_only:
+        verify_live()
+        print("PASS: live flagship evidence unchanged; historical replay NOT RUN")
+    else:
+        replay()
+
+
 if __name__ == "__main__":
-    replay()
+    main()
