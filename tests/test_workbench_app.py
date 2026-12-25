@@ -194,10 +194,11 @@ def test_dataset_forms_forward_paths_and_display_verifier_diagnostics(
     monkeypatch.setattr(datasets, "verify_local_dataset", fake_verify)
     app = AppTest.from_file(str(APP_PATH), default_timeout=20).run()
     app.radio[0].set_value(view).run()
+    # Streamlit forms stage widget edits and deliver them as one batch at
+    # submit; a separate rerun for each text input does not simulate a user.
     for label, value in fields:
-        next(item for item in app.text_input if item.label == label).set_value(
-            value
-        ).run()
+        next(item for item in app.text_input if item.label == label).set_value(value)
+    assert calls == []
     next(
         button for button in app.button if button.label == "Verify local files"
     ).click().run()

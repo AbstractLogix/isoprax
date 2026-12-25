@@ -29,8 +29,8 @@ uv run --isolated --locked --no-default-groups --extra notebooks jupyter lab not
 The notebooks display the active Python executable and reject a
 repository/kernel mismatch.
 
-CI executes notebooks on Ubuntu with Python 3.10, 3.12, and 3.14, and on
-Windows with Python 3.12. The optional `notebooks` extra is lockfile-backed
+CI targets notebooks on Ubuntu with Python 3.12–3.15, and on
+Windows with Python 3.12 and 3.15. The optional `notebooks` extra is lockfile-backed
 and does not add Jupyter dependencies to the base Isoprax installation.
 
 ## Local dataset files

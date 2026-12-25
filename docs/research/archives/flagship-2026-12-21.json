@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "snapshot_commit": "e4460b77c24388163734f64b9f93b03a68c0c507",
+  "snapshot_tree": "da85fc4108c805d6af8812d7cc68aa215c6f2022",
+  "source_record_commit": "79df12d14a1b931863ea263cf6c827bd7cb9fd71",
+  "runner_introduction_commit": "780edda34a0b0f396001ea43bd4085502a88c892",
+  "integrity_manifest": {
+    "path": "docs/research/paper-flagship-integrity-lock.json",
+    "sha256": "12ba343cb1e31812a5f48c136257e79902d8856f4d22c14759dac7bddaf3a8cf"
+  },
+  "claim_registry": {
+    "path": "docs/research/paper-claims-evidence.json",
+    "sha256": "3fcc344f0dfe4e16a06adf3e86097086b33e4e28d288553cbc6dcd1e3f9334c1"
+  },
+  "archived_lock": {
+    "path": "uv.lock",
+    "git_blob": "bd9d2fc3e68c9597eff2829d29ae08a831457e61",
+    "bytes": 1054586,
+    "sha256": "9b2fe76cd8827b7143e81d18af9551761f8ad346e677606806b496b17af5d2bd"
+  },
+  "replay_scope": "Pinned historical source executed with the patched current interpreter and dependencies; not exact historical environment reproduction."
+}
