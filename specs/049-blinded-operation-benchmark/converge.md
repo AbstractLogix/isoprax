@@ -1,0 +1,6 @@
+# Convergence and evidence boundary
+
+- Based on merged operational/security main `656ac58d96c5bb6a51c18f1823fd384e4490827b`. Adds only Feature 049 protocol files, a standalone prediction-only script and focused tests. Historical manifest, code, experiments, claims, output files and dependency files are unchanged.
+- Focused isolation: exact candidate source file fetched from base commit (blob `175004de961fadba96ef8c1eab67308aae17360f`), proposed script and test bytes in fresh scratch directory. Python 3.15.3, Ruff lint/format both pass, pytest 14/14. Existing test and interpreter environments untouched. These are authored mechanical tests only. Full repository CI is required; prior accepted all-extras Pillow audit remains visible and unsuppressed.
+- Known probe demonstrates the baseline can disagree with the candidate; no authored probe carries a gold label. No estimates of accuracy, novelty or utility are reported.
+- No independent reviewers or independent held-out outcomes acquired; no registered/frozen benchmark, no scoring harness or results. Remaining T005–T008 are intentionally open. The protocol needs external reviewer approval, confirmed feasibility and custody before executing the proposed study; scoring code must also be frozen before unveiling labels.
